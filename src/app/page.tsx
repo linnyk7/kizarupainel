@@ -16,7 +16,7 @@ const features = [
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-6 md:p-8 bg-gradient-to-br from-background to-slate-900">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-6 md:p-8">
       <div className="w-full max-w-md">
         <Card className="border-primary/20 bg-card/80 backdrop-blur-sm shadow-2xl shadow-primary/10">
           <CardHeader>
