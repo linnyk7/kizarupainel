@@ -1,17 +1,28 @@
 "use client";
 
 import { useState } from "react";
+import { Bot, Zap, Touchpad, GaugeCircle, type LucideProps } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 
+const icons: { [key: string]: React.ComponentType<LucideProps> } = {
+  Bot,
+  Zap,
+  Touchpad,
+  GaugeCircle,
+};
+
 interface FeatureToggleProps {
   name: string;
+  icon: string;
 }
 
-export function FeatureToggle({ name }: FeatureToggleProps) {
+export function FeatureToggle({ name, icon }: FeatureToggleProps) {
   const [isActive, setIsActive] = useState(false);
   const { toast } = useToast();
+
+  const Icon = icons[icon];
 
   const handleToggle = (checked: boolean) => {
     setIsActive(checked);
@@ -23,10 +34,13 @@ export function FeatureToggle({ name }: FeatureToggleProps) {
   };
 
   return (
-    <div className="flex items-center justify-between p-4">
-      <Label htmlFor={`toggle-${name}`} className="text-lg font-medium text-foreground cursor-pointer">
-        {name}
-      </Label>
+    <div className="flex items-center justify-between p-4 transition-colors hover:bg-accent/50">
+      <div className="flex items-center gap-4">
+        {Icon && <Icon className="h-6 w-6 text-primary" />}
+        <Label htmlFor={`toggle-${name}`} className="text-lg font-medium text-foreground cursor-pointer">
+          {name}
+        </Label>
+      </div>
       <Switch
         id={`toggle-${name}`}
         checked={isActive}
