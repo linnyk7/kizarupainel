@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Bot, Zap, Touchpad, GaugeCircle, type LucideProps } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -21,8 +21,16 @@ interface FeatureToggleProps {
 export function FeatureToggle({ name, icon }: FeatureToggleProps) {
   const [isActive, setIsActive] = useState(false);
   const { toast } = useToast();
+  const [playState, setPlayState] = useState(0);
 
   const Icon = icons[icon];
+
+  useEffect(() => {
+    if (playState > 0) {
+      const audio = new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_1ab47c3273.mp3");
+      audio.play();
+    }
+  }, [playState]);
 
   const handleToggle = (checked: boolean) => {
     setIsActive(checked);
@@ -32,9 +40,7 @@ export function FeatureToggle({ name, icon }: FeatureToggleProps) {
       duration: 2000,
     });
     
-    // Play sound
-    const audio = new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_1ab47c3273.mp3");
-    audio.play();
+    setPlayState(count => count + 1);
   };
 
   return (
