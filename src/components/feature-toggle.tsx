@@ -31,6 +31,10 @@ export function FeatureToggle({ name, icon }: FeatureToggleProps) {
       description: `Função ${checked ? "ativada" : "desativada"}.`,
       duration: 2000,
     });
+    
+    // Play sound
+    const audio = new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_1ab47c3273.mp3");
+    audio.play();
   };
 
   return (
